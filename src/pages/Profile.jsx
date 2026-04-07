@@ -1,6 +1,19 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import PageHeader from '../components/PageHeader';
+import { 
+  Bell, 
+  Star, 
+  ClockCounterClockwise, 
+  Gear, 
+  Question, 
+  Info, 
+  SignOut, 
+  House, 
+  MapTrifold, 
+  User,
+  Bus
+} from '@phosphor-icons/react';
 
 export default function Profile() {
   const navigate     = useNavigate();
@@ -9,12 +22,12 @@ export default function Profile() {
   const handleLogout = () => { logout(); navigate('/'); };
 
   const items = [
-    { icon: '🔔', title: 'My Alerts',      sub: 'Manage your bus alerts',    path: '/alerts'        },
-    { icon: '⭐', title: 'Favorites',       sub: 'Saved routes & stops',      path: null             },
-    { icon: '🗂️', title: 'Travel History',  sub: 'Your past journeys',        path: null             },
-    { icon: '⚙️', title: 'Settings',        sub: 'App preferences',           path: '/settings'      },
-    { icon: '❓', title: 'Help & Support',  sub: 'FAQs and contact us',       path: null             },
-    { icon: 'ℹ️', title: 'About',          sub: 'Version 1.0.0 · DEXAT Team', path: null             },
+    { icon: <Bell weight="fill" />,              title: 'My Alerts',      sub: 'Manage your bus alerts',    path: '/alerts'        },
+    { icon: <Star weight="fill" />,              title: 'Favorites',       sub: 'Saved routes & stops',      path: null             },
+    { icon: <ClockCounterClockwise weight="fill" />, title: 'Travel History',  sub: 'Your past journeys',        path: null             },
+    { icon: <Gear weight="fill" />,              title: 'Settings',        sub: 'App preferences',           path: '/settings'      },
+    { icon: <Question weight="fill" />,          title: 'Help & Support',  sub: 'FAQs and contact us',       path: null             },
+    { icon: <Info weight="fill" />,              title: 'About',          sub: 'Version 1.0.0 · DEXAT Team', path: null             },
   ];
 
   return (
@@ -22,12 +35,12 @@ export default function Profile() {
       {/* Hero */}
       <div className="profile-hero">
         <div className="profile-avatar">
-          {user?.role === 'admin' ? '⚙️' : user?.name?.[0]?.toUpperCase() || '👤'}
+          {user?.role === 'admin' ? <Gear weight="fill" size={36} /> : user?.name?.[0]?.toUpperCase() || <User weight="fill" size={36} />}
         </div>
         <div className="profile-name">{user?.name || 'Guest'}</div>
         <div className="profile-email">{user?.email}</div>
         <div className="profile-role-badge">
-          {user?.role === 'admin' ? '⚙️ Admin' : '🚌 Commuter'}
+          {user?.role === 'admin' ? <><Gear weight="fill" style={{marginRight:4}} /> Admin</> : <><Bus weight="fill" style={{marginRight:4}} /> Commuter</>}
         </div>
       </div>
 
@@ -48,7 +61,7 @@ export default function Profile() {
 
         <div style={{ padding: 16 }}>
           <button className="btn btn-outline btn-full" style={{ color: 'var(--danger)', borderColor: 'var(--danger)' }} onClick={handleLogout}>
-            🚪 Logout
+            <SignOut weight="bold" style={{ marginRight: 8 }} /> Logout
           </button>
         </div>
       </div>
@@ -61,10 +74,10 @@ export default function Profile() {
 function BottomNavBar({ active }) {
   const navigate = useNavigate();
   const tabs = [
-    { key: 'home', icon: '🏠', label: 'Home', path: '/home' },
-    { key: 'tracking', icon: '🗺️', label: 'Map', path: '/tracking' },
-    { key: 'alerts', icon: '🔔', label: 'Alerts', path: '/alerts' },
-    { key: 'profile', icon: '👤', label: 'Profile', path: '/profile' },
+    { key: 'home', icon: <House weight="fill" />, label: 'Home', path: '/home' },
+    { key: 'tracking', icon: <MapTrifold weight="fill" />, label: 'Map', path: '/tracking' },
+    { key: 'alerts', icon: <Bell weight="fill" />, label: 'Alerts', path: '/alerts' },
+    { key: 'profile', icon: <User weight="fill" />, label: 'Profile', path: '/profile' },
   ];
   return (
     <nav className="bottom-nav">

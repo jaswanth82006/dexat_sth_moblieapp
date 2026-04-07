@@ -5,6 +5,11 @@ import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { useBusData } from '../hooks/useBusData';
 import OccupancyBadge from '../components/OccupancyBadge';
+import { 
+  CaretLeft, 
+  Bell, 
+  ArrowRight 
+} from '@phosphor-icons/react';
 
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -76,7 +81,7 @@ export default function LiveTracking() {
       {/* Top bar overlay */}
       <div style={{ position: 'relative', zIndex: 10, pointerEvents: 'none' }}>
         <div className="page-header" style={{ background: 'rgba(255,255,255,.92)', backdropFilter: 'blur(8px)', pointerEvents: 'all' }}>
-          <div className="back-btn" onClick={() => navigate('/home')}>←</div>
+          <div className="back-btn" onClick={() => navigate('/home')}><CaretLeft weight="bold" /></div>
           <h1>Live Tracking</h1>
           <div className="header-right">
             <span className="live-badge"><span className="live-dot"/>LIVE</span>
@@ -137,8 +142,12 @@ export default function LiveTracking() {
           ))}
 
           <div style={{ display: 'flex', gap: 10, marginTop: 14 }}>
-            <button className="btn btn-outline btn-sm" style={{ flex: 1 }} onClick={() => navigate('/alerts')}>🔔 Set Alert</button>
-            <button className="btn btn-primary btn-sm" style={{ flex: 1 }} onClick={() => navigate('/bus-details')}>View Details →</button>
+            <button className="btn btn-outline btn-sm" style={{ flex: 1 }} onClick={() => navigate('/alerts')}>
+              <Bell weight="fill" style={{ marginRight: 6 }} /> Set Alert
+            </button>
+            <button className="btn btn-primary btn-sm" style={{ flex: 1 }} onClick={() => navigate('/bus-details')}>
+              View Details <ArrowRight weight="bold" style={{ marginLeft: 6 }} />
+            </button>
           </div>
         </div>
       </div>

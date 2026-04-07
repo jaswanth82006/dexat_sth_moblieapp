@@ -1,5 +1,11 @@
 import { useState } from 'react';
 import PageHeader from '../components/PageHeader';
+import { 
+  Gear, 
+  Lock, 
+  Notebook, 
+  Fingerprint 
+} from '@phosphor-icons/react';
 
 function Toggle({ checked: init = true }) {
   const [on, setOn] = useState(init);
@@ -15,7 +21,7 @@ function Toggle({ checked: init = true }) {
 export default function Settings() {
   return (
     <div className="app-shell">
-      <PageHeader title="⚙️ Settings" back backTo="/profile" />
+      <PageHeader title={<><Gear weight="fill" style={{marginRight:8}}/> Settings</>} back backTo="/profile" />
 
       <div className="page-content stagger-children">
 
@@ -56,13 +62,18 @@ export default function Settings() {
         <div style={{ padding: '12px 16px 4px', fontSize: 12, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: 1 }}>Other</div>
         <div className="card">
           {[
-            ['🔒 Privacy Policy',     null],
-            ['📄 Terms & Conditions', null],
-            ['🔢 App Version',        '1.0.0'],
-          ].map(([title, val]) => (
-            <div key={title} className="menu-item">
-              <div className="menu-text"><div className="menu-title">{title}</div></div>
-              {val ? <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>{val}</span> : <div className="menu-arrow">›</div>}
+            { title: 'Privacy Policy',     icon: <Lock weight="fill" /> },
+            { title: 'Terms & Conditions', icon: <Notebook weight="fill" /> },
+            { title: 'App Version',        icon: <Fingerprint weight="fill" />, val: '1.0.0' },
+          ].map((item) => (
+            <div key={item.title} className="menu-item">
+              <div className="menu-text">
+                <div className="menu-title" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <span style={{ color: 'var(--primary)', display: 'flex' }}>{item.icon}</span>
+                  {item.title}
+                </div>
+              </div>
+              {item.val ? <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>{item.val}</span> : <div className="menu-arrow">›</div>}
             </div>
           ))}
         </div>

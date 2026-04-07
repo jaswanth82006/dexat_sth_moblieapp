@@ -2,6 +2,14 @@ import { useNavigate } from 'react-router-dom';
 import { useBusData } from '../hooks/useBusData';
 import OccupancyBadge from '../components/OccupancyBadge';
 import PageHeader from '../components/PageHeader';
+import { 
+  Bell, 
+  ShareNetwork, 
+  Users, 
+  Robot, 
+  Warning, 
+  Signpost 
+} from '@phosphor-icons/react';
 
 const STOPS = [
   { name: 'Broadway',   time: '2:30 PM', status: 'done'   },
@@ -72,11 +80,11 @@ export default function BusDetails() {
             }} />
           </div>
           <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
-            🧠 AI Crowd Prediction: <strong>{predLabel}</strong> at next stop (80%+ occupancy)
+            <Robot weight="fill" size={14} style={{ marginRight: 4 }} /> AI Crowd Prediction: <strong>{predLabel}</strong> at next stop (80%+ occupancy)
           </div>
           {busData.occupancyLevel === 'High' && (
             <div style={{ marginTop: 10, background: 'var(--danger-light)', color: 'var(--danger)', borderRadius: 8, padding: '8px 12px', fontSize: 12, fontWeight: 600 }}>
-              ⚠️ High crowd expected at 6:00 PM — plan your trip accordingly
+              <Warning weight="fill" style={{ marginRight: 6 }} /> High crowd expected at 6:00 PM — plan your trip accordingly
             </div>
           )}
         </div>
@@ -84,7 +92,7 @@ export default function BusDetails() {
         <div className="divider" />
 
         {/* Route stops */}
-        <div className="section-header"><span className="section-title">🛣️ Route & Stops</span></div>
+        <div className="section-header"><span className="section-title"><Signpost weight="fill" /> Route & Stops</span></div>
         <div className="card">
           <div className="stop-list">
             {STOPS.map((stop, i) => (
@@ -107,9 +115,15 @@ export default function BusDetails() {
 
         {/* Action buttons */}
         <div style={{ display: 'flex', gap: 12, padding: 16 }}>
-          <button className="btn btn-outline" style={{ flex: 1 }} onClick={() => navigate('/alerts')}>🔔 Set Alert</button>
-          <button className="btn btn-ghost" style={{ flex: 1 }}>📤 Share</button>
-          <button className="btn btn-primary" style={{ flex: 1 }} onClick={() => navigate('/occupancy')}>👥 Occupancy</button>
+          <button className="btn btn-outline" style={{ flex: 1 }} onClick={() => navigate('/alerts')}>
+            <Bell weight="fill" style={{ marginRight: 6 }} /> Set Alert
+          </button>
+          <button className="btn btn-ghost" style={{ flex: 1 }}>
+            <ShareNetwork weight="bold" style={{ marginRight: 6 }} /> Share
+          </button>
+          <button className="btn btn-primary" style={{ flex: 1 }} onClick={() => navigate('/occupancy')}>
+            <Users weight="fill" style={{ marginRight: 6 }} /> Occupancy
+          </button>
         </div>
       </div>
     </div>

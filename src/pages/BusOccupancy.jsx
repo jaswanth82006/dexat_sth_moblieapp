@@ -1,6 +1,16 @@
 import { useBusData } from '../hooks/useBusData';
 import OccupancyBadge from '../components/OccupancyBadge';
 import PageHeader from '../components/PageHeader';
+import { 
+  Gear, 
+  Robot, 
+  ListChecks, 
+  WifiHigh, 
+  SelectionBackground, 
+  ProjectorScreenChart,
+  CaretUp,
+  CaretDown
+} from '@phosphor-icons/react';
 
 export default function BusOccupancy() {
   const { count, capacity, occupancyPct, occupancyLevel, speed, prediction, activity } = useBusData();
@@ -79,13 +89,17 @@ export default function BusOccupancy() {
         <div className="divider" />
 
         {/* How it works */}
-        <div className="section-header"><span className="section-title">⚙️ How IoT Works</span></div>
+        <div className="section-header"><span className="section-title"><Gear weight="fill" /> How IoT Works</span></div>
         <div className="card card-padded">
           <div style={{ display: 'flex', justifyContent: 'space-around', textAlign: 'center' }}>
-            {['IR Sensor','Counts Mat','Real-time Live'].map(step => (
-              <div key={step} style={{ fontSize: 12, color: 'var(--text-muted)', fontWeight: 500 }}>
-                <div style={{ fontSize: 24, marginBottom: 4 }}>{'🔦📊📡'['01234'.indexOf(step[0])] || '📡'}</div>
-                {step}
+            {[
+              { label: 'IR Sensor', icon: <SelectionBackground weight="fill" size={24} /> },
+              { label: 'Counts Mat', icon: <ProjectorScreenChart weight="fill" size={24} /> },
+              { label: 'Live Data',  icon: <WifiHigh weight="fill" size={24} /> }
+            ].map(step => (
+              <div key={step.label} style={{ fontSize: 12, color: 'var(--text-muted)', fontWeight: 500 }}>
+                <div style={{ marginBottom: 4, color: 'var(--primary)' }}>{step.icon}</div>
+                {step.label}
               </div>
             ))}
           </div>
@@ -94,7 +108,7 @@ export default function BusOccupancy() {
         <div className="divider" />
 
         {/* AI Prediction */}
-        <div className="section-header"><span className="section-title">🤖 AI Crowd Prediction</span></div>
+        <div className="section-header"><span className="section-title"><Robot weight="fill" /> AI Crowd Prediction</span></div>
         <div className="card card-padded" style={{ borderLeft: `4px solid ${nextPredColor}` }}>
           <div style={{ fontWeight: 700, fontSize: 15, color: 'var(--text-dark)', marginBottom: 4 }}>
             Next Stop Forecast
@@ -110,7 +124,7 @@ export default function BusOccupancy() {
         <div className="divider" />
 
         {/* Live activity */}
-        <div className="section-header"><span className="section-title">📋 Live Count Activity</span></div>
+        <div className="section-header"><span className="section-title"><ListChecks weight="fill" /> Live Count Activity</span></div>
         <div className="card">
           <div style={{ padding: '4px 16px' }}>
             {activity.length === 0 ? (
@@ -120,7 +134,7 @@ export default function BusOccupancy() {
             ) : activity.map((act, i) => (
               <div key={i} className="activity-item">
                 <div className={`activity-icon ${act.type}`}>
-                  {act.type === 'in' ? '↑' : '↓'}
+                  {act.type === 'in' ? <CaretUp weight="bold" /> : <CaretDown weight="bold" />}
                 </div>
                 <div>
                   <div className="activity-text">

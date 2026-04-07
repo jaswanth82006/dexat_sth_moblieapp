@@ -1,6 +1,13 @@
 import { useNavigate } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import OccupancyBadge from '../components/OccupancyBadge';
+import { 
+  Robot, 
+  CheckCircle, 
+  Bus, 
+  ChartBar, 
+  MapTrifold 
+} from '@phosphor-icons/react';
 
 const OPTIONS = [
   { bus: '12B → Koyambedu', time: '8 min', transfers: '→ 51C at Koyambedu', crowd: 'Low', pct: 30 },
@@ -12,17 +19,17 @@ export default function AIRecommendation() {
 
   return (
     <div className="app-shell">
-      <PageHeader title="🤖 AI Recommendation" back backTo="/route-planner" primary />
+      <PageHeader title={<><Robot weight="fill" style={{marginRight:8}}/> AI Recommendation</>} back backTo="/route-planner" primary />
 
       <div className="page-content stagger-children">
         {/* Hero highlight */}
         <div className="rec-hero">
-          <div className="rec-badge">🤖 AI Powered</div>
+          <div className="rec-badge"><Robot weight="fill" style={{marginRight:6}} /> AI Powered</div>
           <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 6 }}>Route B is Best for You!</h2>
           <p style={{ fontSize: 13, opacity: .85 }}>Less crowd & smoother traffic flow detected</p>
 
           <div className="rec-highlight">
-            <h3>✅ Why Route B?</h3>
+            <h3><CheckCircle weight="fill" style={{marginRight:6, color: 'var(--success)'}} /> Why Route B?</h3>
             <p>12B → Koyambedu → 51C → Tambaram</p>
             <div style={{ marginTop: 12 }}>
               {[
@@ -45,7 +52,7 @@ export default function AIRecommendation() {
         {OPTIONS.map((opt, i) => (
           <div key={i} className="route-card" style={{ borderColor: 'var(--success)', background: i === 0 ? 'var(--success-light)' : '' }}>
             <div className="route-card-header">
-              <span className="route-name">🚌 {opt.bus}</span>
+              <span className="route-name"><Bus weight="fill" style={{marginRight:6}} /> {opt.bus}</span>
               <span className="route-time">{opt.time}</span>
             </div>
             <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 8 }}>{opt.transfers}</div>
@@ -58,7 +65,7 @@ export default function AIRecommendation() {
 
         {/* Impact summary */}
         <div style={{ margin: '0 16px 16px' }}>
-          <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-dark)', marginBottom: 10 }}>📊 Expected Impact</div>
+          <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-dark)', marginBottom: 10 }}><ChartBar weight="fill" style={{marginRight:6}}/> Expected Impact</div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
             {[
               { val: '-62%', label: 'Less Crowded',   cls: 'green' },
@@ -76,7 +83,7 @@ export default function AIRecommendation() {
 
         <div style={{ padding: '0 16px 24px' }}>
           <button className="btn btn-primary btn-full" onClick={() => navigate('/tracking')}>
-            🗺️ View on Map
+            <MapTrifold weight="fill" style={{marginRight:8}} /> View on Map
           </button>
         </div>
       </div>

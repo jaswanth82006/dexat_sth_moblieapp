@@ -3,6 +3,21 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useBusData } from '../hooks/useBusData';
 import AppLogo from '../components/AppLogo';
+import { 
+  ChartBar, 
+  Bus, 
+  TrafficSignal, 
+  ChartLineUp, 
+  RoadHorizon, 
+  Bell, 
+  Gear, 
+  SignOut, 
+  Users, 
+  Calendar, 
+  MapTrifold, 
+  Warning,
+  User
+} from '@phosphor-icons/react';
 import { MapContainer, TileLayer, Marker, Popup, Polyline } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
@@ -22,13 +37,13 @@ const busIcon = L.icon({
 const ROUTE = [[13.0827,80.2707],[13.0569,80.2361],[13.0418,80.2341],[13.0012,80.2565],[12.9249,80.1000]];
 
 const NAV = [
-  { key: 'overview',  icon: '📊', label: 'Overview'       },
-  { key: 'buses',     icon: '🚌', label: 'Live Buses'     },
-  { key: 'signals',   icon: '🚦', label: 'Traffic Signals'},
-  { key: 'analytics', icon: '📈', label: 'Analytics'      },
-  { key: 'routes',    icon: '🛣️', label: 'Routes'         },
-  { key: 'alerts',    icon: '🔔', label: 'Alerts'         },
-  { key: 'settings',  icon: '⚙️', label: 'Settings'       },
+  { key: 'overview',  icon: <ChartBar weight="fill" />,     label: 'Overview'       },
+  { key: 'buses',     icon: <Bus weight="fill" />,          label: 'Live Buses'     },
+  { key: 'signals',   icon: <TrafficSignal weight="fill" />, label: 'Traffic Signals'},
+  { key: 'analytics', icon: <ChartLineUp weight="fill" />,  label: 'Analytics'      },
+  { key: 'routes',    icon: <RoadHorizon weight="fill" />,  label: 'Routes'         },
+  { key: 'alerts',    icon: <Bell weight="fill" />,         label: 'Alerts'         },
+  { key: 'settings',  icon: <Gear weight="fill" />,         label: 'Settings'       },
 ];
 
 const RECENT_ALERTS = [
@@ -44,11 +59,11 @@ export default function AdminDashboard() {
   const [activeNav, setActiveNav] = useState('overview');
 
   const kpis = [
-    { label: 'Total Buses',      value: '142',   sub: 'Live',         icon: '🚌', badge: 'live',  cls: 'red'    },
-    { label: 'Total Passengers', value: '12,458',sub: 'Today',        icon: '👥', badge: '+6%',   cls: 'blue'   },
-    { label: 'Avg Occupancy',    value: `${busData.occupancyPct}%`, sub: '+6% vs yesterday', icon: '📊', badge: 'up', cls: 'orange' },
-    { label: 'Traffic Avg Delay',value: '24 sec',sub: '-15% vs yesterday', icon: '🚦', badge: 'down', cls: 'green'  },
-    { label: 'Active Alerts',    value: '7',     sub: 'View All',     icon: '🚨', badge: 'high',  cls: 'red2'   },
+    { label: 'Total Buses',      value: '142',   sub: 'Live',         icon: <Bus weight="fill" />,      badge: 'live',  cls: 'red'    },
+    { label: 'Total Passengers', value: '12,458',sub: 'Today',        icon: <Users weight="fill" />,    badge: '+6%',   cls: 'blue'   },
+    { label: 'Avg Occupancy',    value: `${busData.occupancyPct}%`, sub: '+6% vs yesterday', icon: <ChartBar weight="fill" />, badge: 'up', cls: 'orange' },
+    { label: 'Traffic Avg Delay',value: '24 sec',sub: '-15% vs yesterday', icon: <TrafficSignal weight="fill" />, badge: 'down', cls: 'green'  },
+    { label: 'Active Alerts',    value: '7',     sub: 'View All',     icon: <Warning weight="fill" />,  badge: 'high',  cls: 'red2'   },
   ];
 
   const busRoutes = [
@@ -81,7 +96,7 @@ export default function AdminDashboard() {
 
         <div className="admin-logout">
           <div className="admin-nav-item" style={{color:'var(--danger)'}} onClick={()=>{logout();navigate('/');}}>
-            <i>🚪</i> Logout
+            <i><SignOut weight="bold" /></i> Logout
           </div>
         </div>
       </aside>
@@ -92,8 +107,8 @@ export default function AdminDashboard() {
         <div className="admin-topbar">
           <h1>Overview</h1>
           <div className="admin-topbar-right">
-            <div className="admin-date">📅 {new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>
-            <div className="admin-user-chip">⚙️ Admin</div>
+            <div className="admin-date"><Calendar weight="bold" style={{marginRight:6}} /> {new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</div>
+            <div className="admin-user-chip"><Gear weight="fill" style={{marginRight:6}} /> Admin</div>
           </div>
         </div>
 
@@ -118,7 +133,7 @@ export default function AdminDashboard() {
             {/* Live Bus Map */}
             <div className="admin-panel">
               <div className="admin-panel-header">
-                <span className="admin-panel-title">🗺️ Live Bus Map</span>
+                <span className="admin-panel-title"><MapTrifold weight="fill" style={{marginRight:6}} /> Live Bus Map</span>
                 <span className="live-badge"><span className="live-dot"/>LIVE</span>
               </div>
               <div style={{ height: 280 }}>
@@ -137,7 +152,7 @@ export default function AdminDashboard() {
             {/* Occupancy Distribution */}
             <div className="admin-panel">
               <div className="admin-panel-header">
-                <span className="admin-panel-title">📊 Bus Occupancy Distribution</span>
+                <span className="admin-panel-title"><ChartBar weight="fill" style={{marginRight:6}} /> Bus Occupancy Distribution</span>
               </div>
               <div className="donut-wrap">
                 <div className="donut" style={{ background: `conic-gradient(#10B981 0% 18%, #F59E0B 18% 46%, #EF4444 46% 100%)` }}>
@@ -179,7 +194,7 @@ export default function AdminDashboard() {
             {/* AI Traffic Signal */}
             <div className="admin-panel">
               <div className="admin-panel-header">
-                <span className="admin-panel-title">🚦 AI Traffic Signal Control</span>
+                <span className="admin-panel-title"><TrafficSignal weight="fill" style={{marginRight:6}} /> AI Traffic Signal Control</span>
               </div>
 
               {/* Junction visual */}
@@ -232,7 +247,7 @@ export default function AdminDashboard() {
             {/* Analytics */}
             <div className="admin-panel">
               <div className="admin-panel-header">
-                <span className="admin-panel-title">📈 Analytics (Today)</span>
+                <span className="admin-panel-title"><ChartLineUp weight="fill" style={{marginRight:6}} /> Analytics (Today)</span>
               </div>
               <div style={{padding:'12px 18px'}}>
                 <div style={{fontSize:13,fontWeight:700,color:'var(--text-dark)',marginBottom:8}}>Passenger Trend</div>
@@ -261,7 +276,7 @@ export default function AdminDashboard() {
             {/* Recent Alerts */}
             <div className="admin-panel">
               <div className="admin-panel-header">
-                <span className="admin-panel-title">🔔 Recent Alerts</span>
+                <span className="admin-panel-title"><Bell weight="fill" style={{marginRight:6}} /> Recent Alerts</span>
                 <span style={{fontSize:12,color:'var(--primary)',cursor:'pointer',fontWeight:600}}>View All</span>
               </div>
               <div>

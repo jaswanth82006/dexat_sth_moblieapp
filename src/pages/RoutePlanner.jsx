@@ -2,6 +2,18 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import OccupancyBadge from '../components/OccupancyBadge';
+import { 
+  MapTrifold, 
+  MapPin, 
+  Flag, 
+  Calendar, 
+  MagnifyingGlass, 
+  ArrowsDownUp, 
+  Timer, 
+  Bus, 
+  Robot,
+  ArrowRight
+} from '@phosphor-icons/react';
 
 const ROUTES = [
   {
@@ -45,13 +57,13 @@ export default function RoutePlanner() {
 
   return (
     <div className="app-shell">
-      <PageHeader title="🗺️ Plan Your Route" back backTo="/home" />
+      <PageHeader title={<><MapTrifold weight="fill" style={{marginRight:8}}/> Plan Your Route</>} back backTo="/home" />
 
       <div className="page-content stagger-children">
         {/* Form card */}
         <div className="card card-padded" style={{ margin: 12, marginBottom: 0 }}>
           <div className="form-group">
-            <label className="form-label">📍 From</label>
+            <label className="form-label"><MapPin weight="fill" style={{marginRight:4}}/> From</label>
             <input
               className="form-input"
               value={from}
@@ -61,10 +73,12 @@ export default function RoutePlanner() {
           </div>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 8 }}>
             <div style={{ width: 32, height: 32, background: 'var(--primary)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', cursor: 'pointer', fontSize: 16 }}
-              onClick={() => { setFrom(to); setTo(from); }}>⇅</div>
+              onClick={() => { setFrom(to); setTo(from); }}>
+              <ArrowsDownUp weight="bold" />
+            </div>
           </div>
           <div className="form-group">
-            <label className="form-label">🏁 To</label>
+            <label className="form-label"><Flag weight="fill" style={{marginRight:4}}/> To</label>
             <input
               className="form-input"
               value={to}
@@ -73,7 +87,7 @@ export default function RoutePlanner() {
             />
           </div>
           <div className="form-group">
-            <label className="form-label">📅 Departure</label>
+            <label className="form-label"><Calendar weight="fill" style={{marginRight:4}}/> Departure</label>
             <select className="form-input" value={date} onChange={e => setDate(e.target.value)}>
               <option>Now</option>
               <option>In 30 min</option>
@@ -82,7 +96,7 @@ export default function RoutePlanner() {
             </select>
           </div>
           <button className="btn btn-primary btn-full" onClick={() => setSearched(true)}>
-            🔍 Find Routes
+            <MagnifyingGlass weight="bold" style={{marginRight:8}} /> Find Routes
           </button>
         </div>
 
@@ -100,10 +114,10 @@ export default function RoutePlanner() {
               >
                 <div className="route-card-header">
                   <span className="route-name">{route.name}</span>
-                  <span className="route-time">⏱ {route.time}</span>
+                  <span className="route-time"><Timer weight="bold" style={{marginRight:4}}/> {route.time}</span>
                 </div>
                 <div style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 8 }}>
-                  🚌 {route.buses} · {route.transfers === 0 ? 'Direct' : `${route.transfers} transfer`}
+                  <Bus weight="fill" style={{marginRight:4}}/> {route.buses} · {route.transfers === 0 ? 'Direct' : `${route.transfers} transfer`}
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
                   <OccupancyBadge level={route.crowd} pct={route.crowdPct} />
@@ -116,7 +130,7 @@ export default function RoutePlanner() {
 
             <div style={{ padding: 16, paddingTop: 4 }}>
               <button className="btn btn-outline btn-full" onClick={() => navigate('/ai-routes')}>
-                🤖 See AI Recommendation →
+                <Robot weight="fill" style={{marginRight:8}} /> See AI Recommendation <ArrowRight weight="bold" style={{marginLeft:4}}/>
               </button>
             </div>
           </>

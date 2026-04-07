@@ -3,6 +3,20 @@ import { useAuth } from '../context/AuthContext';
 import { useBusData } from '../hooks/useBusData';
 import OccupancyBadge from '../components/OccupancyBadge';
 import AppLogo from '../components/AppLogo';
+import { 
+  Bell, 
+  MapPin, 
+  MagnifyingGlass, 
+  MapTrifold, 
+  Star, 
+  Question, 
+  Bus, 
+  Robot, 
+  Users,
+  Timer,
+  House,
+  User
+} from '@phosphor-icons/react';
 
 const SIMULATED_BUSES = [
   { id: '12B',    route: 'Thiruvanmiyur → Koyambedu', eta: '8 min',  pct: 45, count: 27, cap: 60 },
@@ -32,10 +46,10 @@ export default function Home() {
   }))];
 
   const quickActions = [
-    { icon: '🗺️', label: 'Plan Route',   cls: 'red',    path: '/route-planner'  },
-    { icon: '🔔', label: 'Alerts',        cls: 'blue',   path: '/alerts'         },
-    { icon: '⭐', label: 'Favorites',     cls: 'orange', path: '/profile'        },
-    { icon: '❓', label: 'Help',          cls: 'green',  path: '/settings'       },
+    { icon: <MapTrifold weight="fill" />, label: 'Plan Route',   cls: 'red',    path: '/route-planner'  },
+    { icon: <Bell weight="fill" />,       label: 'Alerts',        cls: 'blue',   path: '/alerts'         },
+    { icon: <Star weight="fill" />,       label: 'Favorites',     cls: 'orange', path: '/profile'        },
+    { icon: <Question weight="fill" />,   label: 'Help',          cls: 'green',  path: '/settings'       },
   ];
 
   return (
@@ -47,11 +61,13 @@ export default function Home() {
             <AppLogo size={36} border={false} style={{ marginRight: 6 }} />
             Smart Transport Hub
           </div>
-          <div className="home-notif" onClick={() => navigate('/alerts')}>🔔</div>
+          <div className="home-notif" onClick={() => navigate('/alerts')}>
+            <Bell weight="fill" />
+          </div>
         </div>
-        <div className="home-location">📍 Chennai, Tamil Nadu</div>
+        <div className="home-location"><MapPin weight="fill" size={14} style={{ marginRight: 4 }} /> Chennai, Tamil Nadu</div>
         <div className="home-search-wrap" onClick={() => navigate('/tracking')}>
-          🔍 Search bus number or route…
+          <MagnifyingGlass weight="bold" size={18} /> Search bus number or route…
         </div>
       </div>
 
@@ -70,7 +86,7 @@ export default function Home() {
 
         {/* Nearby Buses */}
         <div className="section-header">
-          <span className="section-title">🚌 Live Buses Near You</span>
+          <span className="section-title"><Bus weight="fill" /> Live Buses Near You</span>
           <span className="section-link" onClick={() => navigate('/tracking')}>See All</span>
         </div>
 
@@ -80,7 +96,7 @@ export default function Home() {
               <div className={`bus-number-badge ${bus.live ? 'live' : ''}`}>{bus.id}</div>
               <div className="bus-info">
                 <div className="bus-route">{bus.route}</div>
-                <div className="bus-eta">⏱ ETA {bus.eta} &nbsp;·&nbsp; {bus.count}/{bus.cap} passengers</div>
+                <div className="bus-eta"><Timer weight="bold" size={14} /> ETA {bus.eta} &nbsp;·&nbsp; {bus.count}/{bus.cap} passengers</div>
               </div>
               <div className="bus-right">
                 <OccupancyBadge level={bus.level} pct={bus.pct} />
@@ -94,7 +110,7 @@ export default function Home() {
 
         {/* AI Recommendation Teaser */}
         <div className="section-header">
-          <span className="section-title">🤖 AI Recommendation</span>
+          <span className="section-title"><Robot weight="fill" /> AI Recommendation</span>
           <span className="section-link" onClick={() => navigate('/ai-routes')}>View</span>
         </div>
         <div className="card card-padded" style={{ background: 'linear-gradient(135deg,#fff8f8,#fff)', borderLeft: '4px solid var(--primary)', cursor:'pointer' }}
@@ -112,7 +128,7 @@ export default function Home() {
 
         {/* Bus Occupancy Snapshot */}
         <div className="section-header">
-          <span className="section-title">👥 Bus 21G Occupancy</span>
+          <span className="section-title"><Users weight="fill" /> Bus 21G Occupancy</span>
           <span className="section-link" onClick={() => navigate('/occupancy')}>Details</span>
         </div>
         <div className="card card-padded">
@@ -143,10 +159,10 @@ export default function Home() {
 function BottomNavBar({ active }) {
   const navigate = useNavigate();
   const tabs = [
-    { key: 'home',     icon: '🏠', label: 'Home',    path: '/home'     },
-    { key: 'tracking', icon: '🗺️', label: 'Map',     path: '/tracking' },
-    { key: 'alerts',   icon: '🔔', label: 'Alerts',  path: '/alerts'   },
-    { key: 'profile',  icon: '👤', label: 'Profile', path: '/profile'  },
+    { key: 'home',     icon: <House weight="fill" />, label: 'Home',    path: '/home'     },
+    { key: 'tracking', icon: <MapTrifold weight="fill" />, label: 'Map',     path: '/tracking' },
+    { key: 'alerts',   icon: <Bell weight="fill" />,  label: 'Alerts',  path: '/alerts'   },
+    { key: 'profile',  icon: <User weight="fill" />,  label: 'Profile', path: '/profile'  },
   ];
   return (
     <nav className="bottom-nav">

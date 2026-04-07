@@ -1,6 +1,17 @@
 import { useState } from 'react';
 import { useNavigate as useNav } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
+import { 
+  Warning, 
+  TrafficSignal, 
+  Info, 
+  CheckCircle, 
+  BellSlash, 
+  House, 
+  MapTrifold, 
+  Bell, 
+  User 
+} from '@phosphor-icons/react';
 
 const ALERTS = [
   { id: 1, type: 'high',  cat: 'Bus',     title: 'High Occupancy Alert',       desc: 'Bus 21G is 92% full. Consider boarding next bus.',        time: '2 min ago'  },
@@ -13,7 +24,12 @@ const ALERTS = [
   { id: 8, type: 'info',  cat: 'Service', title: 'New Route Added',             desc: 'Route MTC 50C added between Velachery and Broadway.',     time: '5 hr ago'   },
 ];
 
-const ICON_MAP = { high: '⚠️', med: '🚦', info: 'ℹ️', ok: '✅' };
+const ICON_MAP = { 
+  high: <Warning weight="fill" />, 
+  med:  <TrafficSignal weight="fill" />, 
+  info: <Info weight="fill" />, 
+  ok:   <CheckCircle weight="fill" /> 
+};
 
 export default function Alerts() {
   const navigate = useNav();
@@ -58,7 +74,7 @@ export default function Alerts() {
 
         {visible.length === 0 && (
           <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
-            <div style={{ fontSize: 48, marginBottom: 12 }}>🔕</div>
+            <div style={{ fontSize: 48, marginBottom: 12 }}><BellSlash weight="fill" /></div>
             <div style={{ fontWeight: 600 }}>No {filter} alerts</div>
           </div>
         )}
@@ -72,10 +88,10 @@ export default function Alerts() {
 function BottomNavBar({ active }) {
   const navigate = useNav();
   const tabs = [
-    { key: 'home', icon: '🏠', label: 'Home', path: '/home' },
-    { key: 'tracking', icon: '🗺️', label: 'Map', path: '/tracking' },
-    { key: 'alerts', icon: '🔔', label: 'Alerts', path: '/alerts' },
-    { key: 'profile', icon: '👤', label: 'Profile', path: '/profile' },
+    { key: 'home', icon: <House weight="fill" />, label: 'Home', path: '/home' },
+    { key: 'tracking', icon: <MapTrifold weight="fill" />, label: 'Map', path: '/tracking' },
+    { key: 'alerts', icon: <Bell weight="fill" />, label: 'Alerts', path: '/alerts' },
+    { key: 'profile', icon: <User weight="fill" />, label: 'Profile', path: '/profile' },
   ];
   return (
     <nav className="bottom-nav">

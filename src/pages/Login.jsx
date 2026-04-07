@@ -4,6 +4,18 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { database } from '../firebase';
 import { ref, get, set } from 'firebase/database';
+import { 
+  MapTrifold, 
+  Users, 
+  Robot, 
+  TrafficSignal, 
+  User, 
+  Gear,
+  ShieldCheck,
+  SignIn,
+  RocketLaunch,
+  CircleNotch
+} from '@phosphor-icons/react';
 
 export default function Login() {
   const navigate  = useNavigate();
@@ -76,7 +88,12 @@ export default function Login() {
         <div className="splash-title">Smart Transport Hub</div>
         <div className="splash-sub">Smart Buses. Smarter Signals. Better Cities.</div>
         <div className="splash-features">
-          {[['🗺️','Live Tracking'],['👥','Occupancy'],['🤖','AI Routes'],['🚦','Signal AI']].map(([ic,lb])=>(
+          {[
+            { ic: <MapTrifold weight="fill" />, lb: 'Live Tracking' },
+            { ic: <Users weight="fill" />,      lb: 'Occupancy' },
+            { ic: <Robot weight="fill" />,      lb: 'AI Routes' },
+            { ic: <TrafficSignal weight="fill" />, lb: 'Signal AI' }
+          ].map(({ic, lb})=>(
             <div className="splash-feat" key={lb}>
               <div className="splash-feat-icon">{ic}</div>
               <span>{lb}</span>
@@ -90,10 +107,10 @@ export default function Login() {
         {/* Role switch */}
         <div className="role-switch">
           <button className={`role-btn ${role==='commuter'?'active':''}`} onClick={()=>{setRole('commuter');clearError();}}>
-            👤 Commuter
+            <User weight="fill" style={{marginRight:6}} /> Commuter
           </button>
           <button className={`role-btn ${role==='admin'?'active':''}`} onClick={()=>{setRole('admin');clearError();}}>
-            ⚙️ Admin
+            <Gear weight="fill" style={{marginRight:6}} /> Admin
           </button>
         </div>
 
@@ -112,7 +129,7 @@ export default function Login() {
               <input name="adminPass" type="password" className="form-input" placeholder="••••••••" required />
             </div>
             <button type="submit" className="btn btn-primary btn-full">
-              🔐 Login as Admin
+              <ShieldCheck weight="bold" style={{marginRight:8}} /> Login as Admin
             </button>
           </form>
         )}
@@ -131,7 +148,7 @@ export default function Login() {
                 <input name="commuterPass" type="password" className="form-input" placeholder="Enter password" required />
               </div>
               <button type="submit" className="btn btn-primary btn-full" disabled={loading}>
-                {loading ? '⏳ Please wait...' : isSignup ? '🚀 Create Account' : '→ Continue'}
+                {loading ? <><CircleNotch className="animate-spin" /> Please wait...</> : isSignup ? <><RocketLaunch weight="bold" /> Create Account</> : <><SignIn weight="bold" /> Continue</>}
               </button>
             </form>
             <div className="auth-divider">or</div>
