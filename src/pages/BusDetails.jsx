@@ -58,7 +58,7 @@ export default function BusDetails() {
 
         {/* Live stats card */}
         <div className="section-header"><span className="section-title">Live Stats</span></div>
-        <div className="card card-padded" style={{ margin: '0 0 4px' }}>
+        <div className="card card-padded">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
             <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>Occupancy Level</span>
             <OccupancyBadge level={busData.occupancyLevel} pct={busData.occupancyPct} />
@@ -85,7 +85,7 @@ export default function BusDetails() {
 
         {/* Route stops */}
         <div className="section-header"><span className="section-title">🛣️ Route & Stops</span></div>
-        <div className="card" style={{ margin: '0 0 4px' }}>
+        <div className="card">
           <div className="stop-list">
             {STOPS.map((stop, i) => (
               <div key={stop.name} className="stop-item">

@@ -97,7 +97,7 @@ export default function Home() {
           <span className="section-title">🤖 AI Recommendation</span>
           <span className="section-link" onClick={() => navigate('/ai-routes')}>View</span>
         </div>
-        <div className="card card-padded" style={{ margin: '0 0 8px', background: 'linear-gradient(135deg,#fff8f8,#fff)', borderLeft: '4px solid var(--primary)', cursor:'pointer' }}
+        <div className="card card-padded" style={{ background: 'linear-gradient(135deg,#fff8f8,#fff)', borderLeft: '4px solid var(--primary)', cursor:'pointer' }}
           onClick={() => navigate('/ai-routes')}>
           <div style={{ fontWeight: 700, color: 'var(--primary)', marginBottom: 4 }}>Route 21G is Best for You ✓</div>
           <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>
@@ -115,7 +115,7 @@ export default function Home() {
           <span className="section-title">👥 Bus 21G Occupancy</span>
           <span className="section-link" onClick={() => navigate('/occupancy')}>Details</span>
         </div>
-        <div className="card card-padded" style={{ margin: '0 0 8px' }}>
+        <div className="card card-padded">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <div>
               <div style={{ fontSize: 32, fontWeight: 800 }}>{busData.count}<span style={{ fontSize: 16, fontWeight: 500, color: 'var(--text-muted)' }}>/{busData.capacity}</span></div>

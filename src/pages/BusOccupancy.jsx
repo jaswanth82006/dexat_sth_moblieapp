@@ -80,7 +80,7 @@ export default function BusOccupancy() {
 
         {/* How it works */}
         <div className="section-header"><span className="section-title">⚙️ How IoT Works</span></div>
-        <div className="card card-padded" style={{ margin: '0 0 4px' }}>
+        <div className="card card-padded">
           <div style={{ display: 'flex', justifyContent: 'space-around', textAlign: 'center' }}>
             {['IR Sensor','Counts Mat','Real-time Live'].map(step => (
               <div key={step} style={{ fontSize: 12, color: 'var(--text-muted)', fontWeight: 500 }}>
@@ -95,7 +95,7 @@ export default function BusOccupancy() {
 
         {/* AI Prediction */}
         <div className="section-header"><span className="section-title">🤖 AI Crowd Prediction</span></div>
-        <div className="card card-padded" style={{ margin: '0 0 4px', borderLeft: `4px solid ${nextPredColor}` }}>
+        <div className="card card-padded" style={{ borderLeft: `4px solid ${nextPredColor}` }}>
           <div style={{ fontWeight: 700, fontSize: 15, color: 'var(--text-dark)', marginBottom: 4 }}>
             Next Stop Forecast
           </div>
@@ -111,7 +111,7 @@ export default function BusOccupancy() {
 
         {/* Live activity */}
         <div className="section-header"><span className="section-title">📋 Live Count Activity</span></div>
-        <div className="card" style={{ margin: '0 0 4px' }}>
+        <div className="card">
           <div style={{ padding: '4px 16px' }}>
             {activity.length === 0 ? (
               <div style={{ padding: '20px 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>
